@@ -1,17 +1,18 @@
 /* ELiDE gallery carousel.
-   HOW TO ADD PHOTOS:
-   1. Drop the photo into the /gallery/ folder (jpg or webp, portrait works best).
-   2. Add one line below: { src: "gallery/your-photo.jpg", label: "Artsy", caption: "Manga wispy" },
+   HOW TO ADD IMAGES:
+   1. Drop an image into the /gallery/ folder (jpg, webp, or SVG; portrait works best).
+   2. Add one line below: { src: "/gallery/your-photo.jpg", label: "Artsy", caption: "Manga wispy" },
       label must be one of: The Lift, Classic, Volume, Artsy, Lash Recovery and Lift.
-   3. The carousel and filters pick it up automatically. To remove a sample,
-      delete its line here (and the file if you like). */
+   3. The carousel and filters pick it up automatically. The bundled SVGs are
+      style-reference illustrations, not client photos; replace them with approved
+      photos before presenting them as completed client work. */
 var ELIDE_GALLERY = [
-  { src: "gallery/sample-artsy-01.svg", label: "Artsy", caption: "Manga wispy — sample" },
-  { src: "gallery/sample-artsy-02.svg", label: "Artsy", caption: "Thai lashes — sample" },
-  { src: "gallery/sample-volume-01.svg", label: "Volume", caption: "Soft volume — sample" },
-  { src: "gallery/sample-classic-01.svg", label: "Classic", caption: "Natural classic — sample" },
-  { src: "gallery/sample-lift-01.svg", label: "The Lift", caption: "Korean lift — sample" },
-  { src: "gallery/sample-recovery-01.svg", label: "Lash Recovery and Lift", caption: "Recovery + lift — sample" },
+  { src: "/gallery/sample-artsy-01.svg", label: "Artsy", caption: "Manga wispy — style reference" },
+  { src: "/gallery/sample-artsy-02.svg", label: "Artsy", caption: "Thai lashes — style reference" },
+  { src: "/gallery/sample-volume-01.svg", label: "Volume", caption: "Soft volume — style reference" },
+  { src: "/gallery/sample-classic-01.svg", label: "Classic", caption: "Natural classic — style reference" },
+  { src: "/gallery/sample-lift-01.svg", label: "The Lift", caption: "Korean lift — style reference" },
+  { src: "/gallery/sample-recovery-01.svg", label: "Lash Recovery and Lift", caption: "Recovery + lift — style reference" },
 ];
 
 var ELIDE_FILTERS = [
@@ -44,7 +45,7 @@ var ELIDE_FILTERS = [
 
     var head = '<div class="container"><header class="eg-head">' +
       '<p class="eg-eyebrow">Gallery</p>' +
-      '<h2 class="display eg-title">Fresh sets.<br><em>Made here.</em></h2>' +
+      '<h2 class="display eg-title">Lash styles.<br><em>For inspiration.</em></h2>' +
       '</header>';
 
     if (!ELIDE_GALLERY.length) {
