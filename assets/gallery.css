@@ -40,3 +40,6 @@
 .eg-empty{max-width:44rem;margin:0 auto;border:1px dashed var(--line);border-radius:1.25rem;background:var(--paper);padding:3.5rem 2rem;text-align:center;color:var(--ink-soft)}
 .eg-empty p{margin:0}
 .eg-empty .display{font-size:clamp(1.4rem,3.5vw,2.2rem);color:var(--ink);margin-bottom:.75rem}
+
+/* Keep the longer local-services heading balanced on desktop and mobile. */
+.elide-seo-menu-title { font-size: clamp(2.4rem, 5vw, 4.5rem); }

@@ -1,18 +1,18 @@
 /* ELiDE gallery carousel.
    HOW TO ADD IMAGES:
    1. Drop an image into the /gallery/ folder (jpg, webp, or SVG; portrait works best).
-   2. Add one line below: { src: "/gallery/your-photo.jpg", label: "Artsy", caption: "Manga wispy" },
+   2. Add one line below: { src: "/gallery/your-photo.jpg", label: "Artsy", caption: "Manga wispy", alt: "Describe the photo" },
       label must be one of: The Lift, Classic, Volume, Artsy, Lash Recovery and Lift.
    3. The carousel and filters pick it up automatically. The bundled SVGs are
       style-reference illustrations, not client photos; replace them with approved
       photos before presenting them as completed client work. */
 var ELIDE_GALLERY = [
-  { src: "/gallery/sample-artsy-01.svg", label: "Artsy", caption: "Manga wispy — style reference" },
-  { src: "/gallery/sample-artsy-02.svg", label: "Artsy", caption: "Thai lashes — style reference" },
-  { src: "/gallery/sample-volume-01.svg", label: "Volume", caption: "Soft volume — style reference" },
-  { src: "/gallery/sample-classic-01.svg", label: "Classic", caption: "Natural classic — style reference" },
-  { src: "/gallery/sample-lift-01.svg", label: "The Lift", caption: "Korean lift — style reference" },
-  { src: "/gallery/sample-recovery-01.svg", label: "Lash Recovery and Lift", caption: "Recovery + lift — style reference" },
+  { src: "/gallery/sample-artsy-01.svg", label: "Artsy", caption: "Manga wispy — style reference", alt: "Illustration of a manga wispy lash style" },
+  { src: "/gallery/sample-artsy-02.svg", label: "Artsy", caption: "Thai lashes — style reference", alt: "Illustration of a Thai lash style" },
+  { src: "/gallery/sample-volume-01.svg", label: "Volume", caption: "Soft volume — style reference", alt: "Illustration of a soft volume lash style" },
+  { src: "/gallery/sample-classic-01.svg", label: "Classic", caption: "Natural classic — style reference", alt: "Illustration of a natural classic lash style" },
+  { src: "/gallery/sample-lift-01.svg", label: "The Lift", caption: "Korean lift — style reference", alt: "Illustration of a Korean lash lift style" },
+  { src: "/gallery/sample-recovery-01.svg", label: "Lash Recovery and Lift", caption: "Recovery + lift — style reference", alt: "Illustration of a lash recovery and lift style" },
 ];
 
 var ELIDE_FILTERS = [
@@ -31,7 +31,7 @@ var ELIDE_FILTERS = [
 
   function slideHtml(g, i, n) {
     return '<figure class="eg-slide" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + " of " + n + '">' +
-      '<div class="eg-frame"><img src="' + esc(g.src) + '" alt="' + esc(g.label) + ' lash design' + (g.caption ? ' — ' + esc(g.caption) : '') + '" loading="lazy">' +
+      '<div class="eg-frame"><img src="' + esc(g.src) + '" alt="' + esc(g.alt || g.caption || g.label + ' lash style') + '" loading="lazy">' +
       '<span class="eg-chip">' + esc(g.label) + '</span></div>' +
       (g.caption ? '<figcaption class="eg-caption">' + esc(g.caption) + '</figcaption>' : '') +
       '</figure>';
